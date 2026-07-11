@@ -9,7 +9,21 @@ html {
 body {
   color: #20303f;
   background: #ffffff;
-  line-height: 1.65;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  h1, h2, h3 {
+    @apply font-display text-navy;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brandgreen ring-offset-2;
+  }
+  ::selection {
+    background: #d6ecdb;
+  }
 }
 
 @layer components {
@@ -17,19 +31,26 @@ body {
     @apply mx-auto max-w-wrap px-6;
   }
   .btn {
-    @apply inline-block rounded-full bg-brandgreen px-6 py-3 font-bold text-white transition hover:bg-brandgreen-dark hover:-translate-y-px;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brandgreen px-7 py-3.5 font-bold text-white shadow-[0_6px_18px_rgba(47,158,68,.28)] transition hover:-translate-y-0.5 hover:bg-brandgreen-dark hover:shadow-[0_10px_24px_rgba(47,158,68,.32)];
   }
   .btn-outline {
-    @apply inline-block rounded-full border-2 border-navy px-6 py-3 font-bold text-navy transition hover:bg-navy hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-navy px-7 py-3 font-bold text-navy transition hover:-translate-y-0.5 hover:bg-navy hover:text-white;
   }
   .btn-light {
-    @apply inline-block rounded-full bg-white px-6 py-3 font-bold text-navy transition hover:bg-soft;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-navy transition hover:-translate-y-0.5 hover:bg-soft;
   }
   .eyebrow {
-    @apply mb-3 text-xs font-bold uppercase tracking-widest text-brandgreen-dark;
+    @apply mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brandgreen-dark;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-px w-6 bg-brandgreen;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-semibold text-navy shadow-sm;
   }
   .imgbox {
-    @apply relative min-h-[320px] overflow-hidden rounded-2xl shadow-card
+    @apply relative min-h-[340px] overflow-hidden rounded-3xl shadow-card
            bg-gradient-to-br from-navy to-brandblue;
   }
   .imgbox-alt {
@@ -37,6 +58,9 @@ body {
   }
   .imgcap {
     @apply absolute bottom-6 left-6 max-w-[80%] font-semibold text-white;
+  }
+  .skip-link {
+    @apply absolute left-4 top-4 z-[100] -translate-y-24 rounded-full bg-navy px-5 py-2.5 font-bold text-white transition focus:translate-y-0;
   }
 }
 
@@ -51,8 +75,9 @@ body {
   content: "+";
   float: right;
   color: #2f9e44;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   line-height: 1;
+  transition: transform 0.2s;
 }
 .faq-item[open] > summary::after {
   content: "–";

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Hero, Section, Split, ImgBox, Card, CTABand } from "../components/ui";
 
 export const metadata: Metadata = {
-  title: "Consulting for Psychiatric Practices",
+  title: "Consulting for Psychiatric Practices & PMHNP Programs",
   description:
     "Consulting for psychiatric nurse practitioners and mental health organizations: practice building, workflow automation, PMHNP residency program development, and speaking engagements — led by Peter Clauter, PMHNP-BC.",
+  alternates: { canonical: "/consulting" },
 };
 
 const offerings = [
@@ -37,6 +38,7 @@ export default function Consulting() {
         eyebrow="Consulting"
         title="Helping Build the Next Generation of Psychiatric Practices"
         cta={<a className="btn" href="/contact">Start a conversation</a>}
+        chips={["Practicing clinician", "Engineer's eye for process", "Built Peak Mind from scratch"]}
       >
         <p>
           Beyond clinical care, I work with psychiatric nurse practitioners and mental health organizations to build, automate,
@@ -49,7 +51,7 @@ export default function Consulting() {
         <Split reverse>
           <div>
             <p className="eyebrow">Why Work With Me</p>
-            <h2 className="mb-4 text-3xl font-bold text-navy">A clinician who thinks like an engineer</h2>
+            <h2 className="mb-4 text-3xl font-semibold tracking-tight md:text-4xl">A clinician who thinks like an engineer</h2>
             <p className="mb-4">
               Before psychiatry, I spent years as a mechanical engineer solving complex systems problems. I built Peak Mind as
               a hybrid practice from the ground up—choosing the tools, designing the workflows, and automating the parts that
@@ -64,37 +66,29 @@ export default function Consulting() {
         </Split>
       </Section>
 
-      <Section soft>
-        <div className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="eyebrow">What I Offer</p>
-          <h2 className="text-3xl font-bold text-navy">Consulting services</h2>
-        </div>
-        <div className="grid gap-6 md:grid-cols-2">
+      <Section soft center eyebrow="What I Offer" title="Consulting services">
+        <div className="grid gap-6 text-left md:grid-cols-2">
           {offerings.map((o) => (
             <Card key={o.key}>
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brandgreen to-brandblue text-sm font-extrabold text-white">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brandgreen to-brandblue font-display text-sm font-bold text-white">
                 {o.key}
               </div>
-              <h3 className="mb-2 text-xl font-bold text-navy">{o.title}</h3>
+              <h3 className="mb-2 text-xl font-semibold">{o.title}</h3>
               <p className="text-muted">{o.body}</p>
             </Card>
           ))}
         </div>
       </Section>
 
-      <Section>
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow">Who I Work With</p>
-          <h2 className="mb-4 text-3xl font-bold text-navy">Built for clinicians and organizations</h2>
-          <p>
-            Psychiatric nurse practitioners launching or scaling a practice, group practices and clinics looking to automate
-            operations, health systems and training programs building PMHNP residencies, and graduate programs, conferences, and
-            teams seeking a speaker.
-          </p>
-        </div>
+      <Section center eyebrow="Who I Work With" title="Built for clinicians and organizations">
+        <p className="mx-auto max-w-3xl text-center">
+          Psychiatric nurse practitioners launching or scaling a practice, group practices and clinics looking to automate
+          operations, health systems and training programs building PMHNP residencies, and graduate programs, conferences, and
+          teams seeking a speaker.
+        </p>
       </Section>
 
-      <CTABand title="Let’s build something" label="Start a conversation">
+      <CTABand title="Let's build something" label="Start a conversation" href="/contact" external={false}>
         Whether you&apos;re launching a practice, automating an existing one, standing up a PMHNP residency, or booking a speaker,
         I&apos;d be glad to talk through what you&apos;re building.
       </CTABand>
