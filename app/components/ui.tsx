@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import Image from "next/image";
 
 export const BOOKING = "https://intakeq.com/booking/cmoama";
 
@@ -7,21 +8,32 @@ export function Hero({
   title,
   children,
   cta,
+  image,
+  imageAlt,
 }: {
   eyebrow: string;
   title: string;
   children?: ReactNode;
   cta?: ReactNode;
+  image?: string;
+  imageAlt?: string;
 }) {
   return (
-    <section className="bg-gradient-to-br from-soft via-[#eaf3ef] to-[#e3eef6] py-20">
-      <div className="wrap">
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mb-4 max-w-4xl text-4xl font-bold leading-tight tracking-tight text-navy md:text-5xl">
-          {title}
-        </h1>
-        {children && <div className="max-w-2xl text-lg text-muted">{children}</div>}
-        {cta && <div className="mt-7 flex flex-wrap gap-3">{cta}</div>}
+    <section className="bg-gradient-to-br from-soft via-[#eaf3ef] to-[#e3eef6] py-16 md:py-20">
+      <div className={`wrap ${image ? "grid items-center gap-10 md:grid-cols-2" : ""}`}>
+        <div>
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="mb-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-navy md:text-5xl">
+            {title}
+          </h1>
+          {children && <div className="max-w-2xl text-lg text-muted">{children}</div>}
+          {cta && <div className="mt-7 flex flex-wrap gap-3">{cta}</div>}
+        </div>
+        {image && (
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-card">
+            <Image src={image} alt={imageAlt ?? ""} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" priority />
+          </div>
+        )}
       </div>
     </section>
   );
@@ -57,10 +69,28 @@ export function Split({
   );
 }
 
-export function ImgBox({ caption, alt }: { caption: string; alt?: boolean }) {
+export function ImgBox({
+  caption,
+  alt,
+  src,
+  imgAlt,
+}: {
+  caption?: string;
+  alt?: boolean;
+  src?: string;
+  imgAlt?: string;
+}) {
   return (
-    <div className={`imgbox ${alt ? "imgbox-alt" : ""}`}>
-      <span className="imgcap">{caption}</span>
+    <div className={`imgbox ${alt && !src ? "imgbox-alt" : ""}`}>
+      {src && (
+        <Image src={src} alt={imgAlt ?? caption ?? ""} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
+      )}
+      {caption && (
+        <>
+          {src && <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />}
+          <span className="imgcap z-10">{caption}</span>
+        </>
+      )}
     </div>
   );
 }

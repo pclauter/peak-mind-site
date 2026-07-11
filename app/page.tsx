@@ -28,6 +28,8 @@ export default function Home() {
       <Hero
         eyebrow="Comprehensive Psychiatric Care · Austin, TX"
         title="Thoughtful Psychiatric Care in Austin for Kids, Professionals, and Athletes"
+        image="/images/home/hero.avif"
+        imageAlt="Comprehensive psychiatric evaluation and personalized mental health care in Austin"
         cta={
           <>
             <a className="btn" href={BOOKING} target="_blank" rel="noopener">Book an appointment</a>
@@ -59,7 +61,7 @@ export default function Home() {
               psychological, developmental, and environmental factors work together.
             </p>
           </div>
-          <ImgBox alt caption="Family-centered psychiatric care for every stage of life" />
+          <ImgBox src="/images/home/whole-picture.jpg" imgAlt="Family-centered psychiatric care for children, adolescents, adults, and athletes in Austin" />
         </Split>
       </Section>
 
@@ -97,7 +99,7 @@ export default function Home() {
             </p>
             <Link className="btn-outline" href="/about">Learn more about Peter</Link>
           </div>
-          <ImgBox caption="Peter Clauter, PMHNP-BC · Founder" />
+          <ImgBox src="/images/home/peter.avif" imgAlt="Peter Clauter, PMHNP-BC, founder of Peak Mind Psychiatry in Austin, Texas" caption="Peter Clauter, PMHNP-BC · Founder" />
         </Split>
       </Section>
 

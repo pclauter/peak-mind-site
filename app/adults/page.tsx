@@ -21,6 +21,8 @@ export default function Adults() {
       <Hero
         eyebrow="Adults in Tech & Engineering"
         title="Adult ADHD & Mental Health Care for Engineers, Developers & Professionals in Austin, TX"
+        image="/images/adults/hero.avif"
+        imageAlt="Adult ADHD and mental health care for professionals in Austin"
         cta={<a className="btn" href={BOOKING} target="_blank" rel="noopener">Schedule an appointment</a>}
       >
         <p>
@@ -46,7 +48,7 @@ export default function Adults() {
               accurate, individualized, and built for long-term success.
             </p>
           </div>
-          <ImgBox alt caption="Evidence, clear reasoning, measurable outcomes" />
+          <ImgBox src="/images/adults/handshake.avif" imgAlt="Evidence, clear reasoning, measurable outcomes" />
         </Split>
       </Section>
 
@@ -64,7 +66,7 @@ export default function Adults() {
               telehealth follow-ups across Texas—so your care never depends on the latest telehealth trend or changing regulations.
             </p>
           </div>
-          <ImgBox caption="Systematic—not experimental—medication management" />
+          <ImgBox src="/images/adults/systems.avif" imgAlt="Systematic medication management" caption="Systematic—not experimental—medication management" />
         </Split>
       </Section>
 
@@ -81,7 +83,7 @@ export default function Adults() {
             <p className="mb-4">The goal isn&apos;t simply to prescribe medication. It&apos;s to understand the system before changing it.</p>
             <Link className="btn-outline" href="/about">Learn more about Peter</Link>
           </div>
-          <ImgBox alt caption="Understand the system before changing it" />
+          <ImgBox src="/images/home/peter.avif" imgAlt="Peter Clauter, PMHNP-BC" caption="Understand the system before changing it" />
         </Split>
       </Section>
 

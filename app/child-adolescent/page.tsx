@@ -33,6 +33,8 @@ export default function ChildAdolescent() {
       <Hero
         eyebrow="Child & Adolescent"
         title="Child & Adolescent Mental Health Care for ADHD, Anxiety & Autism in Austin, TX"
+        image="/images/child/hero.avif"
+        imageAlt="Child and adolescent mental health care in Austin"
         cta={<a className="btn" href={BOOKING} target="_blank" rel="noopener">Schedule an appointment</a>}
       >
         <p>
@@ -56,7 +58,7 @@ export default function ChildAdolescent() {
               systems-based mindset shapes how he practices mental health care today: carefully, thoughtfully, and without rushing.
             </p>
           </div>
-          <ImgBox alt caption="Developmentally appropriate, family-centered care" />
+          <ImgBox src="/images/child/melt-down.jpg" imgAlt="A child who melts down after school" />
         </Split>
       </Section>
 
@@ -79,7 +81,7 @@ export default function ChildAdolescent() {
             <p className="mb-4">His philosophy is simple: understand deeply, treat carefully, adjust thoughtfully.</p>
             <Link className="btn-outline" href="/about">Learn more about Peter</Link>
           </div>
-          <ImgBox caption="Understand deeply. Treat carefully. Adjust thoughtfully." />
+          <ImgBox src="/images/child/provider.avif" imgAlt="Developmentally appropriate care" caption="Understand deeply. Treat carefully. Adjust thoughtfully." />
         </Split>
       </Section>
 

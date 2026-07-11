@@ -27,7 +27,7 @@ export default function About() {
             </p>
             <p>Outside of work I cook, travel, and dance West Coast Swing badly enough to keep it humble.</p>
           </div>
-          <ImgBox caption="Peter Clauter, PMHNP-BC" />
+          <ImgBox src="/images/home/peter.avif" imgAlt="Peter Clauter, PMHNP-BC" />
         </Split>
       </Section>
 

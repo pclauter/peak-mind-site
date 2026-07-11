@@ -21,6 +21,8 @@ export default function Athletes() {
       <Hero
         eyebrow="Athletes & Performance"
         title="Athlete Mental Health & Performance Psychiatry in Austin"
+        image="/images/athletes/hero.avif"
+        imageAlt="Performance-focused mental health care for athletes in Austin"
         cta={<a className="btn" href={BOOKING} target="_blank" rel="noopener">Schedule a Consultation</a>}
       >
         <p>
@@ -43,7 +45,7 @@ export default function Athletes() {
               competition matters to you, you&apos;re in the right place.
             </p>
           </div>
-          <ImgBox alt caption="Runners, cyclists, triathletes, swimmers & more" />
+          <ImgBox src="/images/athletes/who.avif" imgAlt="Runners, cyclists, triathletes, swimmers and more" />
         </Split>
       </Section>
 
@@ -63,7 +65,7 @@ export default function Athletes() {
               Medication is a tool, not the plan.
             </p>
           </div>
-          <ImgBox caption="Understand the inputs before changing anything" />
+          <ImgBox src="/images/athletes/how-i-work.avif" imgAlt="The mental side of performance" caption="Understand the inputs before changing anything" />
         </Split>
       </Section>
 
