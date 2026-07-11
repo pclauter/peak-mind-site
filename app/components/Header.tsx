@@ -38,6 +38,7 @@ export default function Header() {
             </div>
           </li>
           <li><Link href="/about" className="font-semibold text-navy hover:text-brandgreen">About</Link></li>
+          <li><Link href="/consulting" className="font-semibold text-navy hover:text-brandgreen">Consulting</Link></li>
           <li><Link href="/contact" className="font-semibold text-navy hover:text-brandgreen">Contact</Link></li>
           <li><a className="btn" href={BOOKING} target="_blank" rel="noopener">Book an appointment</a></li>
         </ul>

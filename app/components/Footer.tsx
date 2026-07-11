@@ -30,6 +30,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li><Link href="/" className="text-[#cfe3d6] hover:underline">Home</Link></li>
               <li><Link href="/about" className="text-[#cfe3d6] hover:underline">About</Link></li>
+              <li><Link href="/consulting" className="text-[#cfe3d6] hover:underline">Consulting</Link></li>
               <li><Link href="/contact" className="text-[#cfe3d6] hover:underline">Contact</Link></li>
               <li><a href={BOOKING} target="_blank" rel="noopener" className="text-[#cfe3d6] hover:underline">Book an appointment</a></li>
             </ul>
