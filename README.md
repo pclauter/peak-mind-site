@@ -1,36 +1,59 @@
-# Peak Mind Psychiatry — Website
+# Peak Mind Psychiatry — Website (Next.js)
 
-A clean, static rebuild of [peakmindclinic.com](https://www.peakmindclinic.com/) — the original is a Wix site, so this is a hand-built HTML/CSS version that mirrors the layout, content, and branding, and is fully editable and host-anywhere friendly (e.g. GitHub Pages).
+Marketing site for [Peak Mind Psychiatry](https://www.peakmindclinic.com/), built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**. Deployed on **Vercel**.
 
-## Structure
+## Tech stack
 
-```
-peak-mind-site/
-├── index.html            # Home
-├── about.html            # About Peter Clauter, PMHNP-BC
-├── child-adolescent.html # Child & Adolescent service page
-├── adults.html           # Adults in Tech & Engineering service page
-├── athletes.html         # Athletes & Performance service page
-├── contact.html          # Contact
-├── css/styles.css        # Shared styles / brand system
-└── assets/logo.png       # Peak Mind Psychiatry logo
-```
+- Next.js 14 (App Router)
+- React 18 + TypeScript
+- Tailwind CSS 3
 
-## Local preview
-
-Open `index.html` in a browser, or run a local server:
+## Local development
 
 ```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
+npm install
+npm run dev
+# visit http://localhost:3000
 ```
 
-## Deploy with GitHub Pages
+## Build
 
-Push this folder to a GitHub repo, then in the repo go to **Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / root**. Your site will publish at `https://<username>.github.io/<repo>/`.
+```bash
+npm run build
+npm start
+```
+
+## Project structure
+
+```
+app/
+├── layout.tsx           # Root layout: <Header/> + <Footer/>, site metadata
+├── globals.css          # Tailwind + brand tokens
+├── page.tsx             # Home
+├── about/page.tsx
+├── child-adolescent/page.tsx
+├── adults/page.tsx
+├── athletes/page.tsx
+├── contact/page.tsx
+└── components/
+    ├── Header.tsx       # Sticky nav (client component)
+    ├── Footer.tsx
+    └── ui.tsx           # Hero, Section, Split, Card, CTABand, FAQ, Checks
+public/
+└── logo.png
+```
+
+Brand colors live in `tailwind.config.ts` (`navy`, `brandgreen`, `brandblue`, `sun`).
+
+## Deploy on Vercel
+
+1. Push this repo to GitHub.
+2. Go to [vercel.com/new](https://vercel.com/new), import the repo.
+3. Vercel auto-detects Next.js — accept defaults and deploy.
+4. Every push to `main` redeploys automatically; pull requests get preview URLs.
 
 ## Notes
 
 - Booking links point to the live IntakeQ page: `https://intakeq.com/booking/cmoama`
-- Images from the original Wix site are placeholders here (styled gradient blocks); drop real photos into `assets/` and swap the `.imgbox` blocks for `<img>` tags to finish.
-- Content is current as of the rebuild date and can be edited directly in the HTML files.
+- Photography is represented by styled gradient blocks (`ImgBox`); replace with `next/image` `<Image>` tags and real assets in `public/` to finish.
+- Do not add a web contact form that collects patient health information unless it is covered under a HIPAA BAA. Booking/PHI flows should stay in IntakeQ.

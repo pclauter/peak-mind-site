@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #20303f;
+  background: #ffffff;
+  line-height: 1.65;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-wrap px-6;
+  }
+  .btn {
+    @apply inline-block rounded-full bg-brandgreen px-6 py-3 font-bold text-white transition hover:bg-brandgreen-dark hover:-translate-y-px;
+  }
+  .btn-outline {
+    @apply inline-block rounded-full border-2 border-navy px-6 py-3 font-bold text-navy transition hover:bg-navy hover:text-white;
+  }
+  .btn-light {
+    @apply inline-block rounded-full bg-white px-6 py-3 font-bold text-navy transition hover:bg-soft;
+  }
+  .eyebrow {
+    @apply mb-3 text-xs font-bold uppercase tracking-widest text-brandgreen-dark;
+  }
+  .imgbox {
+    @apply relative min-h-[320px] overflow-hidden rounded-2xl shadow-card
+           bg-gradient-to-br from-navy to-brandblue;
+  }
+  .imgbox-alt {
+    @apply bg-gradient-to-br from-brandgreen to-brandblue;
+  }
+  .imgcap {
+    @apply absolute bottom-6 left-6 max-w-[80%] font-semibold text-white;
+  }
+}
+
+/* FAQ accordion marker */
+.faq-item > summary {
+  list-style: none;
+}
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item > summary::after {
+  content: "+";
+  float: right;
+  color: #2f9e44;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.faq-item[open] > summary::after {
+  content: "–";
+}
